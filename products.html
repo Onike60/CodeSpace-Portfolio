@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Full Collection | MK Time</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&display=swap');
+        :root { --emerald: #043927; --rose-gold: #B76E79; }
+        body { font-family: 'Segoe UI', sans-serif; background-color: #fcfcfc; }
+        .heritage-font { font-family: 'Playfair Display', serif; }
+        .navbar { background-color: var(--emerald) !important; border-bottom: 4px solid var(--rose-gold); }
+        .btn-rose { background-color: var(--rose-gold); color: white; border-radius: 0; padding: 10px 20px; text-decoration: none; }
+        .watch-card { border: 1px solid #eee; transition: 0.3s; background: white; overflow: hidden; height: 100%; }
+        .watch-card img { height: 250px; object-fit: cover; width: 100%; }
+        .watch-card:hover { border-color: var(--rose-gold); box-shadow: 0 10px 20px rgba(0,0,0,0.05); }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark shadow-sm">
+        <div class="container">
+            <a class="navbar-brand heritage-font" href="index.html">MK TIME</a>
+            <div class="ms-auto"><a class="btn btn-rose btn-sm" href="index.html">Back to Home</a></div>
+        </div>
+    </nav>
+
+    <div class="container my-5">
+        <h1 class="heritage-font text-center mb-5" style="color: var(--emerald);">The Edinburgh Landmark Collection</h1>
+        <div class="row g-4" id="fullCollectionGrid"></div>
+    </div>
+
+ <script>
+        const inventory = [
+            // LUXURY MODELS
+            { name: "Greyfriars Bobby Gold", price: 1550, cat: "Luxury", img: "https://images.unsplash.com/photo-1614164185128-e4ec99c436d7?q=80&w=800" },
+            { name: "Arthur's Seat Peak", price: 1200, cat: "Luxury", img: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?q=80&w=800" },
+            { name: "The Scott Monument", price: 2100, cat: "Luxury", img: "https://images.unsplash.com/photo-1612817159949-195b6eb9e31a?q=80&w=800" },
+            { name: "Old Town Nocturne", price: 1950, cat: "Luxury", img: "https://images.unsplash.com/photo-1508685096489-7aacd43bd3b1?q=80&w=800" },
+            
+            // SPORT MODELS
+            { name: "Haymarket Velocity", price: 920, cat: "Sport", img: "https://images.unsplash.com/photo-1547996160-81dfa63595aa?q=80&w=800" },
+            { name: "The Meadows Runner", price: 780, cat: "Sport", img: "https://images.unsplash.com/photo-1533139502658-0198f920d8e8?q=80&w=800" },
+            { name: "Royal Mile Sport", price: 850, cat: "Sport", img: "https://images.unsplash.com/photo-1524592094714-0f0654e20314?q=80&w=800" },
+            { name: "Lothian Road Chrono", price: 950, cat: "Sport", img: "https://images.unsplash.com/photo-1509112756314-34a0badb29d4?q=80&w=800" },
+        
+            
+        ];
+
+        const grid = document.getElementById('fullCollectionGrid');
+        inventory.forEach(watch => {
+            grid.innerHTML += `
+                <div class="col-md-4 col-lg-3">
+                    <div class="card h-100 watch-card text-center">
+                        <img src="${watch.img}" alt="${watch.name}">
+                        <div class="card-body">
+                            <h5 class="heritage-font">${watch.name}</h5>
+                            <p style="color: #B76E79;">£${watch.price}</p>
+                            <button class="btn btn-sm btn-outline-dark rounded-0 px-3">Enquire Now</button>
+                        </div>
+                    </div>
+                </div>`;
+        });
+    </script>
+
+
+</body>
+</html>

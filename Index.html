@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MK Time | Edinburgh Swiss Watches</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&display=swap');
+        :root { --emerald: #043927; --rose-gold: #B76E79; }
+
+        body { font-family: 'Segoe UI', sans-serif; margin: 0; padding: 0; background-color: #fcfcfc; }
+        .heritage-font { font-family: 'Playfair Display', serif; }
+
+        .navbar { background-color: var(--emerald) !important; border-bottom: 4px solid var(--rose-gold); }
+        
+        .hero-bg {
+            min-height: 65vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(rgba(4, 57, 39, 0.8), rgba(4, 57, 39, 0.8)), 
+                        url('https://images.unsplash.com/photo-1533929736458-ca588d08c8be?q=80&w=1600');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            border-bottom: 8px solid var(--rose-gold);
+        }
+
+        .tagline { font-family: 'Playfair Display', serif; font-style: italic; font-size: 1.0rem; color: var(--rose-gold); margin-top: 10px; }
+        .btn-rose { background-color: var(--rose-gold); color: white; border-radius: 0; padding: 8px 18px; text-decoration: none; display: inline-block; }
+        .btn-rose:hover { background-color: #a35d67; color: white; }
+
+        .watch-card { border: 1px solid #eee; transition: 0.3s; background: white; overflow: hidden; height: 100%; }
+        .watch-card img { height: 250px; object-fit: cover; width: 100%; background-color: #f8f9fa; }
+        .watch-card:hover { border-color: var(--rose-gold); box-shadow: 0 10px 20px rgba(0,0,0,0.05); }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark shadow-sm">
+        <div class="container">
+            <a class="navbar-brand heritage-font" href="index.html">
+                MK TIME <br><small style="font-size: 10px; color: #B76E79; letter-spacing: 2px;">EDINBURGH</small>
+            </a>
+            <div class="ms-auto d-flex align-items-center">
+                <a class="btn btn-rose btn-sm me-2" href="login.html">Login</a>
+                <a class="btn btn-rose btn-sm me-2" href="register.html">Register</a>
+                <a class="btn btn-rose btn-sm me-2" href="products.html">Products</a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero-bg">
+        <div class="container">
+            <h1 class="display-3 heritage-font">Heritage & Precision</h1>
+            <p class="tagline">— Swiss Design · Edinburgh Made · Lifetime Guarantee —</p>
+        </div>
+    </header>
+
+    <section class="container my-5">
+        <div class="text-center mb-5">
+            <h2 class="heritage-font" style="color: #043927;">Our Collection</h2>
+            <div class="mt-4">
+                <button class="btn btn-outline-dark btn-sm mx-1" onclick="filterWatches('all')">All</button>
+                <button class="btn btn-outline-dark btn-sm mx-1" onclick="filterWatches('Luxury')">Luxury</button>
+                <button class="btn btn-outline-dark btn-sm mx-1" onclick="filterWatches('Sport')">Sport</button>
+            </div>
+        </div>
+        
+        <div class="row g-4" id="watchGrid"></div>
+
+        <div class="text-center mt-5 py-4">
+            <p class="text-muted italic">Discover our full landmark-inspired collection.</p>
+            <a href="products.html" class="btn btn-rose px-5 py-3">View Full Collection</a>
+        </div>
+    </section>
+
+    <footer class="text-center py-5 border-top bg-light">
+        <p class="small text-muted mb-0">MK Time Edinburgh &copy; 2026</p>
+    </footer>
+
+    <script>
+        const watchData = [
+            { 
+                name: "Dean Village Antique", 
+                price: 1800, 
+                category: "Luxury", 
+                img: "https://images.unsplash.com/photo-1509112756314-34a0badb29d4?w=800&v=2" 
+            },
+            
+
+            { 
+                name: "Holyrood Diamond", 
+                price: 4500, 
+                category: "Wedding", 
+                img: "https://images.unsplash.com/photo-1614164185128-e4ec99c436d7?w=800&v=2" 
+            },
+            { 
+                name: "Royal Mile Sport", 
+                price: 850, 
+                category: "Sport", 
+                img: "https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=800&v=2" 
+            },
+            { 
+                name: "Arthur Classic", 
+                price: 1200, 
+                category: "Luxury", 
+                img: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=800&v=2" 
+            }
+        ];
+
+        function filterWatches(type) {
+            const grid = document.getElementById('watchGrid');
+            grid.innerHTML = ""; 
+            watchData.forEach(watch => {
+                if (type === 'all' || watch.category === type) {
+                    grid.innerHTML += `
+                        <div class="col-md-4">
+                            <div class="card h-100 watch-card text-center">
+                                <img src="${watch.img}" alt="${watch.name}" onerror="this.src='https://via.placeholder.com/800x600?text=MK+Time+Watch'">
+                                <div class="card-body">
+                                    <h5 class="heritage-font mt-2">${watch.name}</h5>
+                                    <p style="color: #B76E79;">£${watch.price.toLocaleString()}</p>
+                                    <button class="btn btn-sm btn-outline-dark rounded-0 px-3">View Details</button>
+                                </div>
+                            </div>
+                        </div>`;
+                }
+            });
+        }
+        window.onload = () => filterWatches('all');
+    </script>
+</body>
+</html>
